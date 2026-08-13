@@ -3,6 +3,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react"
 
 import {
+  withChecklistItemAssignment,
   withChecklistItemStatus,
   withManagerApproval,
   withNewEmployee,
@@ -29,6 +30,10 @@ type OffboardingDataContextType = {
   updateChecklistItemStatus: (
     itemId: string,
     status: ChecklistItemStatus
+  ) => void
+  updateChecklistItemAssignment: (
+    itemId: string,
+    patch: Partial<Pick<ChecklistItem, "assignee" | "dueDate">>
   ) => void
   setManagerApproval: (employeeId: string, approved: boolean) => void
   addHandoverItem: (input: Omit<HandoverItem, "id" | "createdAt">) => void
@@ -65,6 +70,15 @@ export function OffboardingDataProvider({ children }: { children: ReactNode }) {
     setChecklistItems((items) => withChecklistItemStatus(items, itemId, status))
   }
 
+  function updateChecklistItemAssignment(
+    itemId: string,
+    patch: Partial<Pick<ChecklistItem, "assignee" | "dueDate">>
+  ) {
+    setChecklistItems((items) =>
+      withChecklistItemAssignment(items, itemId, patch)
+    )
+  }
+
   function setManagerApproval(employeeId: string, approved: boolean) {
     setEmployees((current) =>
       withManagerApproval(current, employeeId, approved)
@@ -98,6 +112,7 @@ export function OffboardingDataProvider({ children }: { children: ReactNode }) {
       getEmployeeById,
       getChecklistItemsByEmployee,
       updateChecklistItemStatus,
+      updateChecklistItemAssignment,
       setManagerApproval,
       addHandoverItem,
       addEmployee,

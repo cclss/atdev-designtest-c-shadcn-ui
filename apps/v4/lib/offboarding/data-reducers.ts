@@ -20,6 +20,16 @@ export function withChecklistItemStatus(
   )
 }
 
+export function withChecklistItemAssignment(
+  items: ChecklistItem[],
+  itemId: string,
+  patch: Partial<Pick<ChecklistItem, "assignee" | "dueDate">>
+): ChecklistItem[] {
+  return items.map((item) =>
+    item.id === itemId ? { ...item, ...patch } : item
+  )
+}
+
 export function withManagerApproval(
   employees: Employee[],
   employeeId: string,

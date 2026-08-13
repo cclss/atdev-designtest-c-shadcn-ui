@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import {
+  withChecklistItemAssignment,
   withChecklistItemStatus,
   withManagerApproval,
   withNewEmployee,
@@ -36,6 +37,56 @@ describe("withChecklistItemStatus", () => {
     const items = createMockChecklistItems()
 
     const result = withChecklistItemStatus(items, "does-not-exist", "completed")
+
+    expect(result).toEqual(items)
+  })
+})
+
+describe("withChecklistItemAssignment", () => {
+  it("updates only the targeted item's assignee and dueDate", () => {
+    const items = createMockChecklistItems()
+
+    const result = withChecklistItemAssignment(items, "chk-2", {
+      assignee: "총무팀 김담당",
+      dueDate: "2026-08-25",
+    })
+
+    const updated = result.find((item) => item.id === "chk-2")
+    expect(updated?.assignee).toBe("총무팀 김담당")
+    expect(updated?.dueDate).toBe("2026-08-25")
+    expect(
+      result.find((item) => item.id === "chk-1")
+    ).toEqual(items.find((item) => item.id === "chk-1"))
+  })
+
+  it("applies a partial patch without touching the other field", () => {
+    const items = createMockChecklistItems()
+    const original = items.find((item) => item.id === "chk-1")
+
+    const result = withChecklistItemAssignment(items, "chk-1", {
+      assignee: "IT팀 박담당",
+    })
+
+    const updated = result.find((item) => item.id === "chk-1")
+    expect(updated?.assignee).toBe("IT팀 박담당")
+    expect(updated?.dueDate).toBe(original?.dueDate)
+  })
+
+  it("does not mutate the input array", () => {
+    const items = createMockChecklistItems()
+    const original = JSON.parse(JSON.stringify(items))
+
+    withChecklistItemAssignment(items, "chk-1", { assignee: "변경" })
+
+    expect(items).toEqual(original)
+  })
+
+  it("is a no-op when the item id does not exist", () => {
+    const items = createMockChecklistItems()
+
+    const result = withChecklistItemAssignment(items, "does-not-exist", {
+      assignee: "변경",
+    })
 
     expect(result).toEqual(items)
   })
