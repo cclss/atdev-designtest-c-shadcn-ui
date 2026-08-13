@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 
+import { AdminNav } from "@/app/(offboarding)/admin/components/admin-nav"
 import { EmployeeTable } from "@/app/(offboarding)/admin/components/employee-table"
 import {
   EMPLOYEE_STATUS_FILTER_OPTIONS,
@@ -71,6 +72,8 @@ export default function AdminHomePage() {
           로그아웃
         </Button>
       </div>
+
+      <AdminNav />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Input
