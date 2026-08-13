@@ -26,7 +26,7 @@ export default function AdminNewEmployeePage() {
       return
     }
     if (!isAdminSideRole(user.role)) {
-      router.replace("/leaver")
+      router.replace("/employee")
     }
   }, [user, router])
 

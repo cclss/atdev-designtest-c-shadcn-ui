@@ -49,5 +49,7 @@ export type HandoverItem = {
   employeeId: string
   description: string
   recipient: string
+  /** Optional free-text note (e.g. handover instructions). */
+  note?: string
   createdAt: string
 }

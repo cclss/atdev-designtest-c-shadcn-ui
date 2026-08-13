@@ -43,5 +43,5 @@ export function isAdminSideRole(role: Role): boolean {
 
 /** Where a given role should land after login. */
 export function roleHomePath(role: Role): string {
-  return isAdminSideRole(role) ? "/admin" : "/leaver"
+  return isAdminSideRole(role) ? "/admin" : "/employee"
 }

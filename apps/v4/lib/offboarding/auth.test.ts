@@ -21,14 +21,14 @@ describe("authenticate", () => {
     expect(result.redirectTo).toBe("/admin")
   })
 
-  it("routes user/1234 to the leaver side", () => {
+  it("routes user/1234 to the employee (퇴사자) side", () => {
     const result = authenticate("user", "1234")
 
     expect(result.ok).toBe(true)
     if (!result.ok) throw new Error("expected ok result")
     expect(result.user.role).toBe("user")
     expect(result.user.employeeId).toBe("emp-1")
-    expect(result.redirectTo).toBe("/leaver")
+    expect(result.redirectTo).toBe("/employee")
   })
 
   it("rejects a wrong password for a known username", () => {
