@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation"
 import { ChecklistTable } from "@/app/(offboarding)/admin/[id]/components/checklist-table"
 import { EmployeeStatusBadge } from "@/app/(offboarding)/admin/components/status-badge"
 import { getChecklistProgress } from "@/app/(offboarding)/admin/lib/selectors"
+import { RouteGuardFallback } from "@/app/(offboarding)/components/route-guard-fallback"
 import { isAdminSideRole } from "@/lib/offboarding/accounts"
 import { useAuth } from "@/lib/offboarding/auth-context"
 import { useOffboardingData } from "@/lib/offboarding/data-context"
@@ -47,7 +48,7 @@ export default function EmployeeDetailPage({
   }, [user, router])
 
   if (!user || !isAdminSideRole(user.role)) {
-    return null
+    return <RouteGuardFallback />
   }
 
   const employee = getEmployeeById(employeeId)

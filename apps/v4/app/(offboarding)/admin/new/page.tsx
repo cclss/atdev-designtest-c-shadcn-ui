@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 
 import { AdminNav } from "@/app/(offboarding)/admin/components/admin-nav"
 import { NewEmployeeForm } from "@/app/(offboarding)/admin/new/components/new-employee-form"
+import { RouteGuardFallback } from "@/app/(offboarding)/components/route-guard-fallback"
 import { isAdminSideRole } from "@/lib/offboarding/accounts"
 import { useAuth } from "@/lib/offboarding/auth-context"
 import { Button } from "@/registry/new-york-v4/ui/button"
@@ -31,7 +32,7 @@ export default function AdminNewEmployeePage() {
   }, [user, router])
 
   if (!user || !isAdminSideRole(user.role)) {
-    return null
+    return <RouteGuardFallback />
   }
 
   function handleLogout() {

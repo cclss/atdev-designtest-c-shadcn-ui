@@ -10,6 +10,7 @@ import {
   filterEmployees,
   type EmployeeSearchFilter,
 } from "@/app/(offboarding)/admin/lib/selectors"
+import { RouteGuardFallback } from "@/app/(offboarding)/components/route-guard-fallback"
 import { isAdminSideRole } from "@/lib/offboarding/accounts"
 import { useAuth } from "@/lib/offboarding/auth-context"
 import { useOffboardingData } from "@/lib/offboarding/data-context"
@@ -49,7 +50,7 @@ export default function AdminHomePage() {
   )
 
   if (!user || !isAdminSideRole(user.role)) {
-    return null
+    return <RouteGuardFallback />
   }
 
   function handleLogout() {

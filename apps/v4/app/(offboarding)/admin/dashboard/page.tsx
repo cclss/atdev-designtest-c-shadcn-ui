@@ -14,6 +14,7 @@ import {
 } from "@/app/(offboarding)/admin/dashboard/lib/selectors"
 import { StatTile } from "@/app/(offboarding)/admin/dashboard/components/stat-tile"
 import { CHECKLIST_CATEGORY_LABELS } from "@/app/(offboarding)/admin/lib/selectors"
+import { RouteGuardFallback } from "@/app/(offboarding)/components/route-guard-fallback"
 import { isAdminSideRole } from "@/lib/offboarding/accounts"
 import { useAuth } from "@/lib/offboarding/auth-context"
 import { useOffboardingData } from "@/lib/offboarding/data-context"
@@ -61,7 +62,7 @@ export default function AdminDashboardPage() {
   )
 
   if (!user || !isAdminSideRole(user.role)) {
-    return null
+    return <RouteGuardFallback />
   }
 
   function handleLogout() {

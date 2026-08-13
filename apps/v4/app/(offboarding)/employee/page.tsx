@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 
 import { EmployeeNav } from "@/app/(offboarding)/employee/components/employee-nav"
 import { StatTile } from "@/app/(offboarding)/admin/dashboard/components/stat-tile"
+import { RouteGuardFallback } from "@/app/(offboarding)/components/route-guard-fallback"
 import {
   CHECKLIST_CATEGORY_LABELS,
   getChecklistProgress,
@@ -59,7 +60,7 @@ export default function EmployeeHomePage() {
   )
 
   if (!user || isAdminSideRole(user.role)) {
-    return null
+    return <RouteGuardFallback />
   }
 
   function handleLogout() {

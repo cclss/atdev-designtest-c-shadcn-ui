@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { EmployeeNav } from "@/app/(offboarding)/employee/components/employee-nav"
 import { HandoverForm } from "@/app/(offboarding)/employee/handover/components/handover-form"
 import { HandoverList } from "@/app/(offboarding)/employee/handover/components/handover-list"
+import { RouteGuardFallback } from "@/app/(offboarding)/components/route-guard-fallback"
 import { isAdminSideRole } from "@/lib/offboarding/accounts"
 import { useAuth } from "@/lib/offboarding/auth-context"
 import { useOffboardingData } from "@/lib/offboarding/data-context"
@@ -38,7 +39,7 @@ export default function EmployeeHandoverPage() {
   }, [user, router])
 
   if (!user || isAdminSideRole(user.role)) {
-    return null
+    return <RouteGuardFallback />
   }
 
   const employeeId = user.employeeId
