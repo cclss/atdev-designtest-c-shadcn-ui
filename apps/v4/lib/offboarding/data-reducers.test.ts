@@ -105,6 +105,33 @@ describe("withManagerApproval", () => {
       result.find((employee) => employee.id === "emp-2")?.managerApproved
     ).toBe(false)
   })
+
+  it("revokes an existing approval when set back to false", () => {
+    const approved = withManagerApproval(createMockEmployees(), "emp-1", true)
+
+    const revoked = withManagerApproval(approved, "emp-1", false)
+
+    expect(
+      revoked.find((employee) => employee.id === "emp-1")?.managerApproved
+    ).toBe(false)
+  })
+
+  it("does not mutate the input array", () => {
+    const employees = createMockEmployees()
+    const original = JSON.parse(JSON.stringify(employees))
+
+    withManagerApproval(employees, "emp-1", true)
+
+    expect(employees).toEqual(original)
+  })
+
+  it("is a no-op when the employee id does not exist", () => {
+    const employees = createMockEmployees()
+
+    const result = withManagerApproval(employees, "does-not-exist", true)
+
+    expect(result).toEqual(employees)
+  })
 })
 
 describe("withNewHandoverItem", () => {
